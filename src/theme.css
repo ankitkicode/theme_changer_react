@@ -1,0 +1,898 @@
+/**
+ * THEME.CSS - Single Source of Truth for Design System
+ * 
+ * This file controls the entire design system using:
+ * - Tailwind CSS v4 via @import
+ * - CSS variables for semantic theming
+ * - Data attributes for runtime theme switching
+ * 
+ * NO @apply directives - Pure CSS variables only
+ */
+
+/* Import Tailwind CSS v4 */
+@import "tailwindcss";
+
+/* ============================================
+   CSS VARIABLES - Semantic Design Tokens
+   ============================================ */
+
+/* Root/Default Variables */
+:root {
+    /* Font Family */
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+    /* Transitions & Motion */
+    --transition-base: 0.2s ease-in-out;
+    --transition-slow: 0.3s ease-in-out;
+    --transition-fast: 0.15s ease-in-out;
+
+    /* Border Radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
+    --radius-full: 9999px;
+}
+
+/* ============================================
+   THEME: GOLD (Default - Luxury)
+   ============================================ */
+:root,
+[data-theme="gold"] {
+    /* Primary Colors */
+    --color-primary: #f59e0b;
+    --color-primary-hover: #d97706;
+    --color-primary-light: #fef3c7;
+    --color-accent: #fbbf24;
+
+    /* Background Colors */
+    --color-bg: #fffbeb;
+    --color-bg-secondary: #fef3c7;
+
+    /* Surface Colors */
+    --color-surface: #ffffff;
+    --color-surface-hover: #fef3c7;
+
+    /* Text Colors */
+    --color-text: #78350f;
+    --color-text-secondary: #92400e;
+    --color-text-muted: #b45309;
+
+    /* Border Colors */
+    --color-border: #fde68a;
+    --color-border-hover: #fcd34d;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(245, 158, 11, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(245, 158, 11, 0.1), 0 2px 4px -1px rgba(245, 158, 11, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(245, 158, 11, 0.15), 0 4px 6px -2px rgba(245, 158, 11, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(245, 158, 11, 0.2), 0 10px 10px -5px rgba(245, 158, 11, 0.1);
+    --shadow-primary: 0 0 20px rgba(245, 158, 11, 0.3);
+}
+
+/* ============================================
+   THEME: BLUE (SaaS / Tech)
+   ============================================ */
+[data-theme="blue"] {
+    /* Primary Colors */
+    --color-primary: #3b82f6;
+    --color-primary-hover: #2563eb;
+    --color-primary-light: #dbeafe;
+    --color-accent: #60a5fa;
+
+    /* Background Colors */
+    --color-bg: #eff6ff;
+    --color-bg-secondary: #dbeafe;
+
+    /* Surface Colors */
+    --color-surface: #ffffff;
+    --color-surface-hover: #dbeafe;
+
+    /* Text Colors */
+    --color-text: #1e3a8a;
+    --color-text-secondary: #1e40af;
+    --color-text-muted: #1d4ed8;
+
+    /* Border Colors */
+    --color-border: #bfdbfe;
+    --color-border-hover: #93c5fd;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(59, 130, 246, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(59, 130, 246, 0.1), 0 2px 4px -1px rgba(59, 130, 246, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(59, 130, 246, 0.15), 0 4px 6px -2px rgba(59, 130, 246, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(59, 130, 246, 0.2), 0 10px 10px -5px rgba(59, 130, 246, 0.1);
+    --shadow-primary: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+/* ============================================
+   THEME: DARK (Neutral)
+   ============================================ */
+[data-theme="dark"] {
+    /* Primary Colors */
+    --color-primary: #737373;
+    --color-primary-hover: #525252;
+    --color-primary-light: #404040;
+    --color-accent: #a3a3a3;
+
+    /* Background Colors */
+    --color-bg: #0a0a0a;
+    --color-bg-secondary: #171717;
+
+    /* Surface Colors */
+    --color-surface: #262626;
+    --color-surface-hover: #404040;
+
+    /* Text Colors */
+    --color-text: #fafafa;
+    --color-text-secondary: #e5e5e5;
+    --color-text-muted: #a3a3a3;
+
+    /* Border Colors */
+    --color-border: #404040;
+    --color-border-hover: #525252;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6), 0 4px 6px -2px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.7), 0 10px 10px -5px rgba(0, 0, 0, 0.6);
+    --shadow-primary: 0 0 20px rgba(115, 115, 115, 0.4);
+}
+
+/* ============================================
+   THEME: EMERALD (Finance / Trust)
+   ============================================ */
+[data-theme="emerald"] {
+    /* Primary Colors */
+    --color-primary: #10b981;
+    --color-primary-hover: #059669;
+    --color-primary-light: #d1fae5;
+    --color-accent: #34d399;
+
+    /* Background Colors */
+    --color-bg: #ecfdf5;
+    --color-bg-secondary: #d1fae5;
+
+    /* Surface Colors */
+    --color-surface: #ffffff;
+    --color-surface-hover: #d1fae5;
+
+    /* Text Colors */
+    --color-text: #064e3b;
+    --color-text-secondary: #065f46;
+    --color-text-muted: #047857;
+
+    /* Border Colors */
+    --color-border: #a7f3d0;
+    --color-border-hover: #6ee7b7;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(16, 185, 129, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(16, 185, 129, 0.1), 0 2px 4px -1px rgba(16, 185, 129, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(16, 185, 129, 0.15), 0 4px 6px -2px rgba(16, 185, 129, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(16, 185, 129, 0.2), 0 10px 10px -5px rgba(16, 185, 129, 0.1);
+    --shadow-primary: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+/* ============================================
+   THEME: ROSE (Creative / Startup)
+   ============================================ */
+[data-theme="rose"] {
+    /* Primary Colors */
+    --color-primary: #f43f5e;
+    --color-primary-hover: #e11d48;
+    --color-primary-light: #ffe4e6;
+    --color-accent: #fb7185;
+
+    /* Background Colors */
+    --color-bg: #fff1f2;
+    --color-bg-secondary: #ffe4e6;
+
+    /* Surface Colors */
+    --color-surface: #ffffff;
+    --color-surface-hover: #ffe4e6;
+
+    /* Text Colors */
+    --color-text: #881337;
+    --color-text-secondary: #9f1239;
+    --color-text-muted: #be123c;
+
+    /* Border Colors */
+    --color-border: #fecdd3;
+    --color-border-hover: #fda4af;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(244, 63, 94, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(244, 63, 94, 0.1), 0 2px 4px -1px rgba(244, 63, 94, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(244, 63, 94, 0.15), 0 4px 6px -2px rgba(244, 63, 94, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(244, 63, 94, 0.2), 0 10px 10px -5px rgba(244, 63, 94, 0.1);
+    --shadow-primary: 0 0 20px rgba(244, 63, 94, 0.3);
+}
+
+/* ============================================
+   THEME: PLATINUM (Elite / Minimal Luxury)
+   ============================================ */
+[data-theme="platinum"] {
+    /* Primary Colors */
+    --color-primary: #c0c0c0;
+    /* silver */
+    --color-primary-hover: #a6a6a6;
+    --color-primary-light: #f3f4f6;
+    /* gray-100 */
+    --color-accent: #e5e4e2;
+    /* platinum */
+
+    /* Background Colors */
+    --color-bg: #f8fafc;
+    /* slate-50 */
+    --color-bg-secondary: #eef2f7;
+
+    /* Surface Colors */
+    --color-surface: #ffffff;
+    --color-surface-hover: #f1f5f9;
+    /* slate-100 */
+
+    /* Text Colors */
+    --color-text: #1f2937;
+    /* gray-800 */
+    --color-text-secondary: #374151;
+    /* gray-700 */
+    --color-text-muted: #6b7280;
+    /* gray-500 */
+
+    /* Border Colors */
+    --color-border: #e5e7eb;
+    /* gray-200 */
+    --color-border-hover: #d1d5db;
+    /* gray-300 */
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(192, 192, 192, 0.08);
+    --shadow-md: 0 4px 6px -1px rgba(192, 192, 192, 0.12), 0 2px 4px -1px rgba(192, 192, 192, 0.08);
+    --shadow-lg: 0 10px 15px -3px rgba(192, 192, 192, 0.15), 0 4px 6px -2px rgba(192, 192, 192, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(192, 192, 192, 0.18), 0 10px 10px -5px rgba(192, 192, 192, 0.12);
+    --shadow-primary: 0 0 20px rgba(192, 192, 192, 0.35);
+}
+
+/* ============================================
+   THEME: ONYX (Ultra Dark / Luxury Tech)
+   ============================================ */
+[data-theme="onyx"] {
+    /* Primary Colors */
+    --color-primary: #14b8a6;
+    /* teal-500 accent for luxury */
+    --color-primary-hover: #0d9488;
+    --color-primary-light: #0f766e;
+    /* deeper teal for gradients */
+    --color-accent: #22d3ee;
+    /* cyan accent */
+
+    /* Background Colors */
+    --color-bg: #09090b;
+    /* zinc-950 */
+    --color-bg-secondary: #111113;
+
+    /* Surface Colors */
+    --color-surface: #18181b;
+    /* zinc-800 */
+    --color-surface-hover: #1f1f23;
+
+    /* Text Colors */
+    --color-text: #fafafa;
+    /* near white */
+    --color-text-secondary: #e5e5e5;
+    --color-text-muted: #a1a1aa;
+    /* zinc-400 */
+
+    /* Border Colors */
+    --color-border: #27272a;
+    /* zinc-700 */
+    --color-border-hover: #3f3f46;
+    /* zinc-600 */
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(20, 184, 166, 0.12);
+    --shadow-md: 0 4px 6px -1px rgba(20, 184, 166, 0.18), 0 2px 4px -1px rgba(34, 211, 238, 0.12);
+    --shadow-lg: 0 10px 15px -3px rgba(20, 184, 166, 0.22), 0 4px 6px -2px rgba(34, 211, 238, 0.18);
+    --shadow-xl: 0 20px 25px -5px rgba(20, 184, 166, 0.28), 0 10px 10px -5px rgba(34, 211, 238, 0.22);
+    --shadow-primary: 0 0 24px rgba(34, 211, 238, 0.4);
+}
+
+/* ============================================
+   THEME: AMETHYST (Royal / Luxury Purple)
+   ============================================ */
+[data-theme="amethyst"] {
+    /* Primary Colors */
+    --color-primary: #8b5cf6;
+    /* violet-500 */
+    --color-primary-hover: #7c3aed;
+    /* violet-600 */
+    --color-primary-light: #ede9fe;
+    /* violet-50 */
+    --color-accent: #c084fc;
+    /* violet-300 */
+
+    /* Background Colors */
+    --color-bg: #f5f3ff;
+    /* violet-50 */
+    --color-bg-secondary: #ede9fe;
+
+    /* Surface Colors */
+    --color-surface: #ffffff;
+    --color-surface-hover: #ede9fe;
+
+    /* Text Colors */
+    --color-text: #4c1d95;
+    /* violet-900 */
+    --color-text-secondary: #5b21b6;
+    /* violet-800 */
+    --color-text-muted: #6d28d9;
+    /* violet-700 */
+
+    /* Border Colors */
+    --color-border: #ddd6fe;
+    /* violet-200 */
+    --color-border-hover: #c4b5fd;
+    /* violet-300 */
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(139, 92, 246, 0.08);
+    --shadow-md: 0 4px 6px -1px rgba(139, 92, 246, 0.12), 0 2px 4px -1px rgba(192, 132, 252, 0.08);
+    --shadow-lg: 0 10px 15px -3px rgba(139, 92, 246, 0.16), 0 4px 6px -2px rgba(192, 132, 252, 0.12);
+    --shadow-xl: 0 20px 25px -5px rgba(139, 92, 246, 0.22), 0 10px 10px -5px rgba(192, 132, 252, 0.16);
+    --shadow-primary: 0 0 20px rgba(139, 92, 246, 0.35);
+}
+
+/* ============================================
+   THEME: SAPPHIRE (Royal Blue / Gold Accent)
+   ============================================ */
+[data-theme="sapphire"] {
+    /* Primary Colors */
+    --color-primary: #1d4ed8;
+    /* blue-700 */
+    --color-primary-hover: #1e40af;
+    /* blue-800 */
+    --color-primary-light: #e0e7ff;
+    /* indigo-100 */
+    --color-accent: #f59e0b;
+    /* gold accent */
+
+    /* Background Colors */
+    --color-bg: #eef2ff;
+    /* indigo-50 */
+    --color-bg-secondary: #e0e7ff;
+
+    /* Surface Colors */
+    --color-surface: #ffffff;
+    --color-surface-hover: #e0e7ff;
+
+    /* Text Colors */
+    --color-text: #1e3a8a;
+    /* blue-800 */
+    --color-text-secondary: #1e40af;
+    /* blue-800 */
+    --color-text-muted: #2563eb;
+    /* blue-600 */
+
+    /* Border Colors */
+    --color-border: #c7d2fe;
+    /* indigo-200 */
+    --color-border-hover: #a5b4fc;
+    /* indigo-300 */
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(29, 78, 216, 0.06);
+    --shadow-md: 0 4px 6px -1px rgba(29, 78, 216, 0.12), 0 2px 4px -1px rgba(245, 158, 11, 0.08);
+    --shadow-lg: 0 10px 15px -3px rgba(29, 78, 216, 0.16), 0 4px 6px -2px rgba(245, 158, 11, 0.12);
+    --shadow-xl: 0 20px 25px -5px rgba(29, 78, 216, 0.22), 0 10px 10px -5px rgba(245, 158, 11, 0.16);
+    --shadow-primary: 0 0 20px rgba(29, 78, 216, 0.35);
+}
+
+/* ============================================
+   THEME: CARBON (Modern / Advanced Tech)
+   ============================================ */
+[data-theme="carbon"] {
+    /* Primary Colors */
+    --color-primary: #4b5563;
+    /* gray-600 */
+    --color-primary-hover: #374151;
+    /* gray-700 */
+    --color-primary-light: #1f2937;
+    /* gray-800 subtle for gradients */
+    --color-accent: #00d4ff;
+    /* modern neon-accent */
+
+    /* Background Colors */
+    --color-bg: #0b1220;
+    /* deep slate */
+    --color-bg-secondary: #111827;
+    /* gray-900 */
+
+    /* Surface Colors */
+    --color-surface: #111827;
+    /* gray-900 */
+    --color-surface-hover: #1f2937;
+    /* gray-800 */
+
+    /* Text Colors */
+    --color-text: #e5e7eb;
+    /* gray-200 */
+    --color-text-secondary: #cbd5e1;
+    /* slate-300 */
+    --color-text-muted: #94a3b8;
+    /* slate-400 */
+
+    /* Border Colors */
+    --color-border: #1f2937;
+    /* gray-800 */
+    --color-border-hover: #334155;
+    /* slate-700 */
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 212, 255, 0.12);
+    --shadow-md: 0 4px 6px -1px rgba(75, 85, 99, 0.24), 0 2px 4px -1px rgba(0, 212, 255, 0.12);
+    --shadow-lg: 0 10px 15px -3px rgba(75, 85, 99, 0.3), 0 4px 6px -2px rgba(0, 212, 255, 0.18);
+    --shadow-xl: 0 20px 25px -5px rgba(75, 85, 99, 0.35), 0 10px 10px -5px rgba(0, 212, 255, 0.24);
+    --shadow-primary: 0 0 24px rgba(0, 212, 255, 0.35);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+/* Body base styles - CRITICAL for theme system */
+body {
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    transition: background-color var(--transition-base), color var(--transition-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+}
+
+/* Smooth transitions for theme switching */
+* {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+    transition-duration: var(--transition-base);
+    transition-timing-function: ease-in-out;
+}
+
+/* Optimized transitions for interactive elements */
+button,
+a,
+input,
+select,
+textarea {
+    transition-property: background-color, border-color, color, transform, box-shadow;
+}
+
+/* Ensure root takes full height */
+#root {
+    min-height: 100vh;
+}
+
+/* ============================================
+   ADVANCED ANIMATIONS & EFFECTS
+   ============================================ */
+
+/* Gradient Animation */
+@keyframes gradient-shift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+}
+
+/* Floating Animation */
+@keyframes floating {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.animate-float {
+    animation: floating 6s ease-in-out infinite;
+}
+
+/* Glow Pulse */
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px var(--color-primary),
+            0 0 40px var(--color-primary);
+    }
+
+    50% {
+        box-shadow: 0 0 30px var(--color-primary),
+            0 0 60px var(--color-primary),
+            0 0 80px var(--color-accent);
+    }
+}
+
+.animate-glow {
+    animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* Fade In Up */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Scale In */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-scaleIn {
+    animation: scaleIn 0.5s ease-out;
+}
+
+/* Slide In Right */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-slideInRight {
+    animation: slideInRight 0.6s ease-out;
+}
+
+/* Rotate In */
+@keyframes rotateIn {
+    from {
+        opacity: 0;
+        transform: rotate(-10deg) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+    }
+}
+
+.animate-rotateIn {
+    animation: rotateIn 0.7s ease-out;
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.animate-shimmer {
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.2),
+            transparent);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* Bounce In */
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    70% {
+        transform: scale(0.9);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.animate-bounceIn {
+    animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Tilt on Hover */
+.card-tilt {
+    transition: transform 0.3s ease;
+}
+
+.card-tilt:hover {
+    transform: perspective(1000px) rotateX(2deg) rotateY(-5deg) scale(1.02);
+}
+
+/* Magnetic Button Effect */
+.btn-magnetic {
+    transition: transform 0.2s ease;
+}
+
+.btn-magnetic:hover {
+    transform: scale(1.05);
+}
+
+/* Glassmorphism */
+.glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+    background: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Mesh Gradient Background */
+.mesh-gradient {
+    background: radial-gradient(at 0% 0%, var(--color-primary) 0%, transparent 50%),
+        radial-gradient(at 100% 0%, var(--color-accent) 0%, transparent 50%),
+        radial-gradient(at 100% 100%, var(--color-primary) 0%, transparent 50%),
+        radial-gradient(at 0% 100%, var(--color-accent) 0%, transparent 50%);
+}
+
+/* Neon Glow Text */
+.text-glow {
+    text-shadow: 0 0 10px var(--color-primary),
+        0 0 20px var(--color-primary),
+        0 0 30px var(--color-primary);
+}
+
+/* Ripple Effect */
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.ripple:active::after {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+}
+
+/* Parallax */
+.parallax {
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary-hover);
+}
+
+/* Neumorphism */
+.neuro {
+    background: var(--color-surface);
+    box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.1),
+        -8px -8px 16px rgba(255, 255, 255, 0.7);
+}
+
+.neuro-inset {
+    background: var(--color-surface);
+    box-shadow: inset 8px 8px 16px rgba(0, 0, 0, 0.1),
+        inset -8px -8px 16px rgba(255, 255, 255, 0.7);
+}
+
+/* Gradient Border */
+.gradient-border {
+    position: relative;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+}
+
+.gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+    padding: 2px;
+    background: linear-gradient(45deg, var(--color-primary), var(--color-accent));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+/* Stagger Animation Delays */
+.stagger-1 {
+    animation-delay: 0.1s;
+}
+
+.stagger-2 {
+    animation-delay: 0.2s;
+}
+
+.stagger-3 {
+    animation-delay: 0.3s;
+}
+
+.stagger-4 {
+    animation-delay: 0.4s;
+}
+
+.stagger-5 {
+    animation-delay: 0.5s;
+}
+
+.stagger-6 {
+    animation-delay: 0.6s;
+}
+
+/* Hover Grow */
+.hover-grow {
+    transition: transform 0.3s ease;
+}
+
+.hover-grow:hover {
+    transform: scale(1.1);
+}
+
+/* Blur In */
+@keyframes blurIn {
+    from {
+        filter: blur(20px);
+        opacity: 0;
+    }
+
+    to {
+        filter: blur(0);
+        opacity: 1;
+    }
+}
+
+.animate-blurIn {
+    animation: blurIn 0.8s ease-out;
+}
+
+/* Text Reveal */
+@keyframes textReveal {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+.text-reveal {
+    animation: textReveal 1s ease-out;
+}
+
+/* 3D Card Flip */
+.card-flip {
+    perspective: 1000px;
+}
+
+.card-flip-inner {
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card-flip:hover .card-flip-inner {
+    transform: rotateY(180deg);
+}
+
+/* Typewriter Effect */
+@keyframes typing {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+.typewriter {
+    overflow: hidden;
+    border-right: 3px solid var(--color-primary);
+    white-space: nowrap;
+    animation: typing 3.5s steps(40) 1s 1 normal both,
+        blink 0.75s step-end infinite;
+}
